@@ -30,11 +30,15 @@ export function DateFilterField({
   onChange,
   label = 'Date',
   style,
+  allowClear = true,
+  emptyLabel = 'Toutes les dates',
 }: {
   value: string;
   onChange: (value: string) => void;
   label?: string;
   style?: ViewStyle;
+  allowClear?: boolean;
+  emptyLabel?: string;
 }) {
   const hasDate = Boolean(formatFilterDate(value));
   const selected = parseInputDate(value);
@@ -64,7 +68,7 @@ export function DateFilterField({
       >
         <MaterialCommunityIcons name="calendar" size={20} color={Colors.primary} />
         <Text style={styles.label}>{label}</Text>
-        <Text style={styles.value}>{formatFilterDate(value) || 'Toutes les dates'}</Text>
+        <Text style={styles.value}>{formatFilterDate(value) || emptyLabel}</Text>
       </TouchableOpacity>
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
@@ -127,9 +131,11 @@ export function DateFilterField({
             </View>
 
             <View style={styles.calendarActions}>
-              <TouchableOpacity style={styles.todayBtn} onPress={() => { onChange(''); setOpen(false); }} accessibilityRole="button">
-                <Text style={styles.todayText}>Toutes les dates</Text>
-              </TouchableOpacity>
+              {allowClear ? (
+                <TouchableOpacity style={styles.todayBtn} onPress={() => { onChange(''); setOpen(false); }} accessibilityRole="button">
+                  <Text style={styles.todayText}>Toutes les dates</Text>
+                </TouchableOpacity>
+              ) : <View />}
               <TouchableOpacity style={styles.todayBtn} onPress={() => choose(new Date())} accessibilityRole="button">
                 <Text style={styles.todayText}>Aujourd'hui</Text>
               </TouchableOpacity>

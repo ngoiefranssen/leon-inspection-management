@@ -5,4 +5,5 @@ export { useNotificationStore } from './notificationStore';
 export { useSettingsStore } from './settingsStore';
 export { usePresenceStore } from './presenceStore';
 export { useOvertimeStore } from './overtimeStore';
+export { useAbsenceStore } from './absenceStore';
 export { useWeeklyQrStore } from './weeklyQrStore';

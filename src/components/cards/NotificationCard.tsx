@@ -9,6 +9,8 @@ type NotificationCardProps = {
   body: string;
   isRead: boolean;
   timestamp: string;
+  timeLabel?: string;
+  markReadLabel?: string;
   onPress: () => void;
   onMarkRead?: () => void;
 };
@@ -27,7 +29,7 @@ const TYPE_ICONS: Record<string, { icon: string; color: string; bg: string }> = 
 };
 
 export const NotificationCard: React.FC<NotificationCardProps> = ({
-  type, title, body, isRead, timestamp, onPress, onMarkRead,
+  type, title, body, isRead, timestamp, timeLabel, markReadLabel, onPress, onMarkRead,
 }) => {
   const config = TYPE_ICONS[type] ?? TYPE_ICONS.info;
 
@@ -45,10 +47,10 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
       <View style={styles.content}>
         <Text style={[styles.title, !isRead && styles.titleUnread]}>{title}</Text>
         <Text style={styles.body} numberOfLines={2}>{body}</Text>
-        <Text style={styles.time}>{new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</Text>
+        <Text style={styles.time}>{timeLabel ?? new Date(timestamp).toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</Text>
       </View>
       {!isRead && onMarkRead && (
-        <TouchableOpacity onPress={onMarkRead} style={styles.markReadBtn} accessibilityLabel="Mark as read">
+        <TouchableOpacity onPress={onMarkRead} style={styles.markReadBtn} accessibilityLabel={markReadLabel ?? 'Mark as read'}>
           <MaterialCommunityIcons name="check" size={16} color={Colors.primary} />
         </TouchableOpacity>
       )}

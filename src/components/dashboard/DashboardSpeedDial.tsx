@@ -25,9 +25,10 @@ type ActionItem = {
 type Props = {
   onPresencePress: () => void;
   onOvertimePress: () => void;
+  onAbsencesPress: () => void;
 };
 
-export function DashboardSpeedDial({ onPresencePress, onOvertimePress }: Props) {
+export function DashboardSpeedDial({ onPresencePress, onOvertimePress, onAbsencesPress }: Props) {
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const records = usePresenceStore((s) => s.records);
@@ -55,7 +56,7 @@ export function DashboardSpeedDial({ onPresencePress, onOvertimePress }: Props) 
       key: 'absences',
       label: 'Gestion des absences',
       icon: 'asterisk',
-      href: '/modules/gestion-absences',
+      onPress: onAbsencesPress,
     },
     ...(showPresenceAction
       ? [{
@@ -189,19 +190,19 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: Colors.secondaryContainer,
+    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     ...Shadows.md,
   },
   actionIconBtnAlert: {
-    backgroundColor: Colors.secondary,
+    backgroundColor: Colors.primary,
   },
   fab: {
     width: 58,
     height: 58,
     borderRadius: 29,
-    backgroundColor: Colors.secondaryContainer,
+    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     ...Shadows.xl,

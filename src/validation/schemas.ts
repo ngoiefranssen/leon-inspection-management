@@ -169,6 +169,94 @@ export const pdfImportSchema = z.object({
   path: ['name'],
 });
 
+export const LEAVE_TYPES = [
+  'annual',
+  'exceptional',
+  'medical',
+  'recovery',
+  'maternity',
+  'unpaid',
+  'training',
+  'other',
+] as const;
+
+function requiredDate(message: string) {
+  return z.string().trim().refine((value) => /^\d{4}-\d{2}-\d{2}$/.test(value), message);
+}
+
+function requiredNumber(message: string) {
+  return z.string().trim().refine((value) => {
+    const amount = Number(value.replace(',', '.'));
+    return value.trim() !== '' && !Number.isNaN(amount) && amount >= 0;
+  }, message);
+}
+
+export const absenceSchema = z.object({
+  fullName: z.string().trim().min(1, 'Le nom et prénom sont requis'),
+  employeeId: z.string().trim().min(1, 'Le matricule est requis'),
+  jobTitle: z.string().trim().min(1, 'La fonction est requise'),
+  department: z.string().trim().min(1, 'Le département est requis'),
+  team: z.string().trim().min(1, 'L’équipe est requise'),
+  site: z.string().trim().min(1, 'Le site d’affectation est requis'),
+  supervisor: z.string().trim().min(1, 'Le chef d’équipe est requis'),
+  emergencyPhone: z.string().trim().min(1, 'Le contact d’urgence est requis'),
+  leaveType: requiredChoice(LEAVE_TYPES, 'Sélectionnez la nature du congé'),
+  leaveTypeOther: z.string().optional().default(''),
+  startDate: requiredDate('La date de début est requise'),
+  endDate: requiredDate('La date de fin est requise'),
+  returnDate: requiredDate('La date de reprise est requise'),
+  totalDays: requiredNumber('Le nombre total de jours est requis'),
+  balanceBefore: requiredNumber('Le solde acquis avant congé est requis'),
+  balanceAfter: requiredNumber('Le solde restant après congé est requis'),
+  replacementName: z.string().trim().min(1, 'L’intérimaire / remplaçant est requis'),
+  replacementRole: z.string().trim().min(1, 'La fonction et l’équipe du remplaçant sont requises'),
+  staffingMaintained: requiredChoice(['yes', 'no'], 'Indiquez si l’effectif d’équipe est maintenu'),
+  staffingPresent: requiredNumber('L’effectif présent est requis'),
+  staffingTotal: requiredNumber('L’effectif total de l’équipe est requis'),
+  transferredWork: z.string().trim().min(1, 'Les dossiers / opérations transférés sont requis'),
+  handoverDate: requiredDate('La date de passation est requise'),
+  replacementVisa: z.string().optional().default(''),
+  certified: z.boolean(),
+  comment: optionalComment,
+}).superRefine((value, ctx) => {
+  if (value.leaveType === 'other' && !value.leaveTypeOther.trim()) {
+    ctx.addIssue({ code: 'custom', path: ['leaveTypeOther'], message: 'Précisez la nature du congé' });
+  }
+  if (value.startDate && value.endDate && value.endDate < value.startDate) {
+    ctx.addIssue({ code: 'custom', path: ['endDate'], message: 'La date de fin doit être après la date de début' });
+  }
+  if (value.endDate && value.returnDate && value.returnDate <= value.endDate) {
+    ctx.addIssue({ code: 'custom', path: ['returnDate'], message: 'La date de reprise doit être après la date de fin' });
+  }
+  if (!value.certified) {
+    ctx.addIssue({ code: 'custom', path: ['certified'], message: 'Cochez la certification du demandeur' });
+  }
+  if (value.leaveType === 'annual' && value.startDate) {
+    const [year, month, day] = value.startDate.split('-').map(Number);
+    const start = new Date(year, month - 1, day);
+    const today = new Date();
+    const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const diff = Math.round((start.getTime() - midnight.getTime()) / 86400000);
+    if (diff < 7) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['startDate'],
+        message: 'La demande de congé annuel doit être soumise au moins 7 jours avant le départ',
+      });
+    }
+  }
+}).transform((value) => ({
+  ...value,
+  leaveTypeOther: value.leaveTypeOther.trim(),
+  totalDays: Number(value.totalDays.replace(',', '.')),
+  balanceBefore: Number(value.balanceBefore.replace(',', '.')),
+  balanceAfter: Number(value.balanceAfter.replace(',', '.')),
+  staffingPresent: Number(value.staffingPresent.replace(',', '.')),
+  staffingTotal: Number(value.staffingTotal.replace(',', '.')),
+  replacementVisa: value.replacementVisa.trim(),
+  comment: value.comment ?? '',
+}));
+
 export const overtimeSchema = z.object({
   hours: z.string().trim().refine((value) => {
     const hours = Number(value.replace(',', '.'));

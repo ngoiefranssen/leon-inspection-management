@@ -1,10 +1,8 @@
 import { Stack } from 'expo-router';
-import { PaperProvider } from 'react-native-paper';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { StatusBar } from 'expo-status-bar';
-import { AppLightTheme } from '@/theme';
+import { AppThemeProvider } from '@/theme';
 import '@/utils/installIconFont';
 
 const queryClient = new QueryClient({
@@ -19,15 +17,14 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
-          <PaperProvider theme={AppLightTheme}>
-            <StatusBar style="light" />
+          <AppThemeProvider>
             <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="index" />
               <Stack.Screen name="(auth)" />
               <Stack.Screen name="(app)" />
               <Stack.Screen name="(admin)" />
             </Stack>
-          </PaperProvider>
+          </AppThemeProvider>
         </QueryClientProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

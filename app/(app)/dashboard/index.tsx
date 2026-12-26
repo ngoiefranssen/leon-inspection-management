@@ -11,12 +11,13 @@ import { StatCard } from '@/components/cards/StatCard';
 import { SectionHeader } from '@/components/layout/SectionHeader';
 import { SkeletonCard } from '@/components/feedback/States';
 import { BurgerButton } from '@/components/layout/BurgerMenu';
-import { SearchBar } from '@/components/forms/SearchBar';
 import { DashboardSpeedDial } from '@/components/dashboard/DashboardSpeedDial';
 import { PresenceScanModal } from '@/components/presence/PresenceScanModal';
 import { OvertimeFormModal } from '@/components/overtime/OvertimeFormModal';
+import { AbsenceFormModal } from '@/components/absences/AbsenceFormModal';
 import { DashboardService } from '@/services/organization.service';
-import { useAuthStore, useNotificationStore } from '@/store';
+import { useAuthStore, useNotificationStore, useSettingsStore } from '@/store';
+import { useI18n } from '@/i18n';
 import { CHECKOUT_HOUR, getTodayPresenceStatus, usePresenceStore } from '@/store/presenceStore';
 import type { QuickAction, ActivityItem } from '@/types';
 import { formatDistanceToNow } from 'date-fns';
@@ -25,14 +26,17 @@ const { width } = Dimensions.get('window');
 
 export default function DashboardScreen() {
   const router = useRouter();
+  const { t } = useI18n();
   const user = useAuthStore((s) => s.user);
   const unreadCount = useNotificationStore((s) => s.unreadCount);
+  const pushEnabled = useSettingsStore((s) => s.pushNotifications);
+  const badgeCount = pushEnabled ? unreadCount : 0;
   const presenceRecords = usePresenceStore((s) => s.records);
   const [refreshing, setRefreshing] = React.useState(false);
-  const [search, setSearch] = React.useState('');
   const [now, setNow] = React.useState(() => new Date());
   const [presenceScanOpen, setPresenceScanOpen] = React.useState(false);
   const [overtimeFormOpen, setOvertimeFormOpen] = React.useState(false);
+  const [absenceFormOpen, setAbsenceFormOpen] = React.useState(false);
 
   React.useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 30000);
@@ -54,21 +58,14 @@ export default function DashboardScreen() {
 
   const greeting = () => {
     const h = new Date().getHours();
-    if (h < 12) return 'Good morning';
-    if (h < 17) return 'Good afternoon';
-    return 'Good evening';
+    if (h < 12) return t('goodMorning');
+    if (h < 17) return t('goodAfternoon');
+    return t('goodEvening');
   };
 
-  const query = search.trim().toLowerCase();
-  const filteredActions = (data?.quickActions ?? []).filter((action: QuickAction) => (
-    !query || action.label.toLowerCase().includes(query)
-  ));
-  const filteredActivity = (data?.recentActivity ?? []).filter((item: ActivityItem) => (
-    !query || `${item.title} ${item.subtitle}`.toLowerCase().includes(query)
-  ));
-  const filteredWarehouses = (data?.operationsByWarehouse ?? []).filter((wh) => (
-    !query || wh.label.toLowerCase().includes(query)
-  ));
+  const quickActions = data?.quickActions ?? [];
+  const recentActivity = data?.recentActivity ?? [];
+  const warehouses = data?.operationsByWarehouse ?? [];
 
   return (
     <View style={styles.root}>
@@ -84,14 +81,14 @@ export default function DashboardScreen() {
           <View style={styles.headerActions}>
             <TouchableOpacity
               style={styles.headerBtn}
-              onPress={() => router.push('/(app)/notifications/index')}
+              onPress={() => router.push('/notifications')}
               accessibilityRole="button"
-              accessibilityLabel={`Notifications, ${unreadCount} unread`}
+              accessibilityLabel={`${t('notificationsBell')}, ${badgeCount} ${t('unreadNotifications')}`}
             >
-              <MaterialCommunityIcons name="bell-outline" size={24} color={Colors.textInverse} />
-              {unreadCount > 0 && (
+              <MaterialCommunityIcons name={badgeCount > 0 ? 'bell-badge-outline' : 'bell-outline'} size={24} color={Colors.textInverse} />
+              {badgeCount > 0 && (
                 <View style={styles.notifBadge}>
-                  <Text style={styles.notifBadgeText}>{unreadCount}</Text>
+                  <Text style={styles.notifBadgeText}>{badgeCount > 9 ? '9+' : badgeCount}</Text>
                 </View>
               )}
             </TouchableOpacity>
@@ -105,13 +102,6 @@ export default function DashboardScreen() {
             {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
           </Text>
         </View>
-        <SearchBar
-          value={search}
-          onChangeText={setSearch}
-          placeholder="Rechercher une action, activité, entrepôt…"
-          accessibilityLabel="Rechercher sur le tableau de bord"
-          style={styles.searchBar}
-        />
       </LinearGradient>
 
       <ScrollView
@@ -137,7 +127,7 @@ export default function DashboardScreen() {
         ) : null}
 
         {/* Stats Grid */}
-        <SectionHeader title="Today's Overview" />
+        <SectionHeader title={t('overview')} />
         {isLoading ? (
           <View style={styles.statsGrid}>
             {[0, 1, 2, 3].map((i) => <SkeletonCard key={i} lines={2} />)}
@@ -146,30 +136,30 @@ export default function DashboardScreen() {
           <View style={styles.statsGrid}>
             <StatCard
               value={data?.stats.todayTrucks ?? 0}
-              label="Today's Trucks"
+              label={t('todayTrucks')}
               icon="truck"
               iconBg={Colors.primary}
               trend={data?.stats.trucksTrend}
-              trendLabel="vs yesterday"
+              trendLabel={t('vsYesterday')}
               onPress={() => router.push('/trucks')}
             />
             <StatCard
               value={data?.stats.pendingOperations ?? 0}
-              label="Pending Ops"
+              label={t('pendingOps')}
               icon="clock-outline"
               iconBg={Colors.warning}
               onPress={() => router.push('/trucks')}
             />
             <StatCard
               value={data?.stats.completedOperations ?? 0}
-              label="Completed"
+              label={t('completed')}
               icon="check-circle"
               iconBg={Colors.success}
               trend={data?.stats.operationsTrend}
             />
             <StatCard
               value={data?.stats.pendingInspections ?? 0}
-              label="Pending Insp."
+              label={t('pendingInsp')}
               icon="clipboard-alert"
               iconBg={Colors.tertiary}
               onPress={() => router.push('/(app)/inspection/index')}
@@ -183,11 +173,11 @@ export default function DashboardScreen() {
             <LinearGradient colors={Colors.gradientCard} style={styles.weightGradient}>
               <MaterialCommunityIcons name="scale" size={32} color="rgba(255,255,255,0.9)" />
               <View style={styles.weightInfo}>
-                <Text style={styles.weightLabel}>Total Weight Today</Text>
+                <Text style={styles.weightLabel}>{t('totalWeight')}</Text>
                 <Text style={styles.weightValue}>
                   {(data.stats.totalWeightToday / 1000).toFixed(1)} tonnes
                 </Text>
-                <Text style={styles.weightSub}>{data.stats.pendingWeighbridge} pending weighbridge entries</Text>
+                <Text style={styles.weightSub}>{data.stats.pendingWeighbridge} {t('pendingWeighbridge')}</Text>
               </View>
               <TouchableOpacity
                 onPress={() => router.push('/(app)/weighbridge/index')}
@@ -202,14 +192,12 @@ export default function DashboardScreen() {
         )}
 
         {/* Quick Actions */}
-        <SectionHeader title="Quick Actions" />
+        <SectionHeader title={t('quickActions')} />
         {isLoading ? (
           <SkeletonCard />
-        ) : filteredActions.length === 0 ? (
-          <Text style={styles.emptySearchText}>Aucune action trouvée.</Text>
         ) : (
           <View style={styles.actionsGrid}>
-            {filteredActions.map((action: QuickAction) => (
+            {quickActions.map((action: QuickAction) => (
               <TouchableOpacity
                 key={action.id}
                 style={[styles.actionBtn, { backgroundColor: action.bgColor }]}
@@ -226,17 +214,15 @@ export default function DashboardScreen() {
 
         {/* Recent Activity */}
         <SectionHeader
-          title="Recent Activity"
-          actionLabel="See all"
+          title={t('recentActivity')}
+          actionLabel={t('seeAll')}
           onAction={() => router.push('/trucks')}
         />
         {isLoading ? (
           <SkeletonCard lines={4} />
-        ) : filteredActivity.length === 0 ? (
-          <Text style={styles.emptySearchText}>Aucune activité trouvée.</Text>
         ) : (
           <View style={styles.activityCard}>
-            {filteredActivity.map((item: ActivityItem, idx: number) => (
+            {recentActivity.map((item: ActivityItem, idx: number) => (
               <View key={item.id}>
                 <View style={styles.activityItem}>
                   <View style={[styles.activityIcon, { backgroundColor: item.color ? item.color + '20' : Colors.surfaceVariant }]}>
@@ -250,19 +236,17 @@ export default function DashboardScreen() {
                     {formatDistanceToNow(new Date(item.timestamp), { addSuffix: true })}
                   </Text>
                 </View>
-                {idx < (filteredActivity.length - 1) && <View style={styles.activityDivider} />}
+                {idx < (recentActivity.length - 1) && <View style={styles.activityDivider} />}
               </View>
             ))}
           </View>
         )}
 
         {/* Warehouse Stats */}
-        <SectionHeader title="Warehouse Summary" />
-        {isLoading ? <SkeletonCard /> : filteredWarehouses.length === 0 ? (
-          <Text style={styles.emptySearchText}>Aucun entrepôt trouvé.</Text>
-        ) : (
+        <SectionHeader title={t('warehouseSummary')} />
+        {isLoading ? <SkeletonCard /> : (
           <View style={styles.warehouseGrid}>
-            {filteredWarehouses.map((wh) => (
+            {warehouses.map((wh) => (
               <View key={wh.label} style={styles.whCard}>
                 <View style={[styles.whBar, { backgroundColor: wh.color ?? Colors.primary }]}>
                   <View style={[styles.whFill, { height: `${Math.min(100, wh.value)}%`, backgroundColor: wh.color ?? Colors.primary }]} />
@@ -280,6 +264,7 @@ export default function DashboardScreen() {
       <DashboardSpeedDial
         onPresencePress={() => setPresenceScanOpen(true)}
         onOvertimePress={() => setOvertimeFormOpen(true)}
+        onAbsencesPress={() => setAbsenceFormOpen(true)}
       />
       <PresenceScanModal
         visible={presenceScanOpen}
@@ -291,6 +276,11 @@ export default function DashboardScreen() {
         onClose={() => setOvertimeFormOpen(false)}
         onSuccess={() => router.push('/modules/heures-supplementaires' as never)}
       />
+      <AbsenceFormModal
+        visible={absenceFormOpen}
+        onClose={() => setAbsenceFormOpen(false)}
+        onSuccess={() => router.push('/modules/gestion-absences' as never)}
+      />
     </View>
   );
 }
@@ -298,8 +288,6 @@ export default function DashboardScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
   header: { paddingTop: 52, paddingBottom: Spacing.base, paddingHorizontal: Spacing.base },
-  searchBar: { marginTop: Spacing.md },
-  emptySearchText: { ...Typography.bodySmall, color: Colors.textSecondary, marginBottom: Spacing.base },
   checkoutAlert: {
     flexDirection: 'row',
     alignItems: 'center',

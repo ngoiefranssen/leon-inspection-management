@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router';
 import { View, StyleSheet } from 'react-native';
 import { AppDrawer } from '@/components/layout/BurgerMenu';
 import { AppTabBar } from '@/components/layout/AppTabBar';
+import { Colors } from '@/theme';
 
 export default function AppLayout() {
   return (
@@ -16,7 +17,7 @@ export default function AppLayout() {
       <Tabs.Screen name="profile/index" options={{ title: 'Profile' }} />
       {/* Hidden routes (no tab) */}
       <Tabs.Screen name="weighbridge/index" options={{ href: null }} />
-      <Tabs.Screen name="notifications/index" options={{ href: null }} />
+      <Tabs.Screen name="notifications/index" options={{ tabBarButton: () => null }} />
       <Tabs.Screen name="inspection/create" options={{ href: null }} />
       <Tabs.Screen name="inspection/[id]" options={{ href: null }} />
       <Tabs.Screen name="weighbridge/create" options={{ href: null }} />
@@ -32,5 +33,5 @@ export default function AppLayout() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1 },
+  root: { flex: 1, backgroundColor: Colors.background },
 });

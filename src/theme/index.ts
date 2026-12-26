@@ -4,6 +4,8 @@ export { Spacing } from './spacing';
 export { Shadows } from './shadows';
 export { Radius } from './radius';
 export { AppLightTheme, AppDarkTheme } from './theme';
+export { AppThemeProvider } from './ThemeProvider';
+export { applyPalette } from './applyTheme';
 export type { ColorKey } from './colors';
 export type { TypographyKey } from './typography';
 export type { SpacingKey } from './spacing';

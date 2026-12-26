@@ -3,6 +3,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { BottomTabBarProps } from 'expo-router/build/react-navigation/bottom-tabs/types';
 import { Colors, Radius, Spacing } from '@/theme';
+import { useI18n } from '@/i18n';
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 
@@ -14,6 +15,13 @@ const ICONS: Record<string, { active: IconName; inactive: IconName }> = {
 };
 
 export function AppTabBar({ state, descriptors, emitter, navigateToTab, insets }: BottomTabBarProps) {
+  const { t } = useI18n();
+  const labels: Record<string, string> = {
+    'dashboard/index': t('dashboard'),
+    trucks: t('trucks'),
+    'inspection/index': t('inspection'),
+    'profile/index': t('profile'),
+  };
   const routes = state.routes.filter((route) => {
     const options = descriptors[route.key]?.options;
     if (!options || options.href === null || options.tabBarButton) return false;
@@ -26,7 +34,7 @@ export function AppTabBar({ state, descriptors, emitter, navigateToTab, insets }
         const options = descriptors[route.key].options;
         const focused = state.routes[state.index]?.key === route.key;
         const icons = ICONS[route.name] ?? { active: 'circle', inactive: 'circle-outline' };
-        const label = typeof options.title === 'string' ? options.title : route.name;
+        const label = labels[route.name] ?? (typeof options.title === 'string' ? options.title : route.name);
         const color = focused ? Colors.tabBarActive : Colors.tabBarInactive;
 
         const onPress = () => {

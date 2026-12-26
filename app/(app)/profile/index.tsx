@@ -9,6 +9,7 @@ import { Colors, Typography, Spacing, Radius, Shadows } from '@/theme';
 import { BurgerButton } from '@/components/layout/BurgerMenu';
 import { ConfirmDialog } from '@/components/feedback/ConfirmDialog';
 import { useAuthStore, useUIStore } from '@/store';
+import { useI18n } from '@/i18n';
 import { labelForGender, labelForMaritalStatus } from '@/types';
 
 function formatRole(role?: string) {
@@ -59,6 +60,7 @@ function MenuRow({
 
 export default function ProfileScreen() {
   const router = useRouter();
+  const { t } = useI18n();
   const { user, clearAuth, updateUser } = useAuthStore();
   const showSnackbar = useUIStore((s) => s.showSnackbar);
   const [cardSheet, setCardSheet] = useState(false);
@@ -99,7 +101,7 @@ export default function ProfileScreen() {
       <LinearGradient colors={Colors.gradientPrimary} style={styles.header}>
         <View style={styles.headerBar}>
           <BurgerButton />
-          <Text style={styles.headerTitle}>Profile</Text>
+          <Text style={styles.headerTitle}>{t('profile')}</Text>
           <View style={styles.headerSpacer} />
         </View>
       </LinearGradient>
@@ -182,12 +184,12 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Preferences</Text>
+          <Text style={styles.sectionTitle}>{t('preferences')}</Text>
           <View style={styles.card}>
             <MenuRow
               icon="cog-outline"
-              label="App Settings"
-              hint="Theme, language and notifications"
+              label={t('appSettings')}
+              hint={t('appSettingsHint')}
               onPress={() => router.push('/settings')}
             />
           </View>
