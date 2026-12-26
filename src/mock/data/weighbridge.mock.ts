@@ -1,0 +1,52 @@
+import type { WeighbridgeEntry } from '@/types';
+
+export const mockWeighbridge: WeighbridgeEntry[] = [
+  {
+    id: 'wb1', truckId: 't1', truckNumber: 'HH-2024-001', trailerNumber: 'TRL-001',
+    operatorId: 'u5', operatorName: 'Robert Kasongo',
+    warehouseId: 'w1', warehouseName: 'Lubumbashi Central',
+    grossWeight: 42500, tareWeight: 14200, netWeight: 28300, unit: 'kg',
+    status: 'completed', referenceNumber: 'WB-2026-0801',
+    inspectionId: 'i1',
+    weighedAt: '2026-08-05T14:00:00Z',
+    notes: 'Standard weighing. Copper ore.',
+    createdAt: '2026-08-05T14:00:00Z', updatedAt: '2026-08-05T14:00:00Z',
+  },
+  {
+    id: 'wb2', truckId: 't3', truckNumber: 'HH-2024-003', trailerNumber: 'TRL-003',
+    operatorId: 'u5', operatorName: 'Robert Kasongo',
+    warehouseId: 'w2', warehouseName: 'Likasi North',
+    grossWeight: 56000, tareWeight: 18500, netWeight: 37500, unit: 'kg',
+    status: 'completed', referenceNumber: 'WB-2026-0802',
+    inspectionId: 'i3',
+    weighedAt: '2026-08-04T15:30:00Z',
+    createdAt: '2026-08-04T15:30:00Z', updatedAt: '2026-08-04T15:30:00Z',
+  },
+  {
+    id: 'wb3', truckId: 't5', truckNumber: 'HH-2024-005', trailerNumber: 'TRL-005',
+    operatorId: 'u5', operatorName: 'Robert Kasongo',
+    warehouseId: 'w3', warehouseName: 'Kolwezi Terminal',
+    grossWeight: 38000, tareWeight: 12000, netWeight: 26000, unit: 'kg',
+    status: 'completed', referenceNumber: 'WB-2026-0803',
+    weighedAt: '2026-08-03T13:00:00Z',
+    createdAt: '2026-08-03T13:00:00Z', updatedAt: '2026-08-03T13:00:00Z',
+  },
+  {
+    id: 'wb4', truckId: 't7', truckNumber: 'HH-2024-007', trailerNumber: 'TRL-007',
+    operatorId: 'u5', operatorName: 'Robert Kasongo',
+    warehouseId: 'w2', warehouseName: 'Likasi North',
+    grossWeight: 44200, tareWeight: 15800, netWeight: 28400, unit: 'kg',
+    status: 'completed', referenceNumber: 'WB-2026-0804',
+    weighedAt: '2026-08-05T12:00:00Z',
+    createdAt: '2026-08-05T12:00:00Z', updatedAt: '2026-08-05T12:00:00Z',
+  },
+  {
+    id: 'wb5', truckId: 't6', truckNumber: 'HH-2024-006', trailerNumber: 'TRL-006',
+    operatorId: 'u5', operatorName: 'Robert Kasongo',
+    warehouseId: 'w1', warehouseName: 'Lubumbashi Central',
+    grossWeight: 35000, tareWeight: 13500, netWeight: 21500, unit: 'kg',
+    status: 'pending', referenceNumber: 'WB-2026-0805',
+    weighedAt: '2026-08-06T08:00:00Z',
+    createdAt: '2026-08-06T08:00:00Z', updatedAt: '2026-08-06T08:00:00Z',
+  },
+];

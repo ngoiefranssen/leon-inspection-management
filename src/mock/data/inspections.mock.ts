@@ -1,0 +1,63 @@
+import type { Inspection } from '@/types';
+
+export const mockInspections: Inspection[] = [
+  {
+    id: 'i1', truckId: 't1', truckNumber: 'HH-2024-001', trailerNumber: 'TRL-001',
+    inspectorId: 'u4', inspectorName: 'Adèle Lumumba',
+    warehouseId: 'w1', warehouseName: 'Lubumbashi Central',
+    departmentId: 'd2', departmentName: 'Inspection',
+    status: 'completed', totalRecords: 12,
+    startedAt: '2026-08-05T09:00:00Z', completedAt: '2026-08-05T10:30:00Z',
+    records: [
+      { id: 'ir1', sealNumber: 'SL-2026-001', subLotNumber: 'SLT-001-A', photo: { id: 'p1', uri: 'https://picsum.photos/400/300?random=1', name: 'seal_001.jpg' }, createdAt: '2026-08-05T09:05:00Z' },
+      { id: 'ir2', sealNumber: 'SL-2026-002', subLotNumber: 'SLT-001-B', photo: { id: 'p2', uri: 'https://picsum.photos/400/300?random=2', name: 'seal_002.jpg' }, createdAt: '2026-08-05T09:12:00Z' },
+      { id: 'ir3', sealNumber: 'SL-2026-003', subLotNumber: 'SLT-001-C', photo: { id: 'p3', uri: 'https://picsum.photos/400/300?random=3', name: 'seal_003.jpg' }, createdAt: '2026-08-05T09:20:00Z' },
+    ],
+    notes: 'All seals verified. No discrepancies found.',
+    createdAt: '2026-08-05T09:00:00Z', updatedAt: '2026-08-05T10:30:00Z',
+  },
+  {
+    id: 'i2', truckId: 't2', truckNumber: 'HH-2024-002', trailerNumber: 'TRL-002',
+    inspectorId: 'u4', inspectorName: 'Adèle Lumumba',
+    warehouseId: 'w1', warehouseName: 'Lubumbashi Central',
+    departmentId: 'd2', departmentName: 'Inspection',
+    status: 'in_progress', totalRecords: 3,
+    startedAt: '2026-08-06T08:00:00Z',
+    records: [
+      { id: 'ir4', sealNumber: 'SL-2026-010', subLotNumber: 'SLT-002-A', photo: { id: 'p4', uri: 'https://picsum.photos/400/300?random=4', name: 'seal_010.jpg' }, createdAt: '2026-08-06T08:05:00Z' },
+      { id: 'ir5', sealNumber: 'SL-2026-011', subLotNumber: 'SLT-002-B', photo: { id: 'p5', uri: 'https://picsum.photos/400/300?random=5', name: 'seal_011.jpg' }, createdAt: '2026-08-06T08:15:00Z' },
+      { id: 'ir6', sealNumber: 'SL-2026-012', subLotNumber: 'SLT-002-C', photo: { id: 'p6', uri: 'https://picsum.photos/400/300?random=6', name: 'seal_012.jpg' }, createdAt: '2026-08-06T08:25:00Z' },
+    ],
+    createdAt: '2026-08-06T08:00:00Z', updatedAt: '2026-08-06T08:25:00Z',
+  },
+  {
+    id: 'i3', truckId: 't3', truckNumber: 'HH-2024-003', trailerNumber: 'TRL-003',
+    inspectorId: 'u7', inspectorName: 'Denis Mwamba',
+    warehouseId: 'w2', warehouseName: 'Likasi North',
+    departmentId: 'd6', departmentName: 'Inspection',
+    status: 'completed', totalRecords: 8,
+    startedAt: '2026-08-04T10:00:00Z', completedAt: '2026-08-04T11:00:00Z',
+    records: [],
+    notes: 'Routine inspection. 8 lots checked.',
+    createdAt: '2026-08-04T10:00:00Z', updatedAt: '2026-08-04T11:00:00Z',
+  },
+  {
+    id: 'i4', truckId: 't5', truckNumber: 'HH-2024-005', trailerNumber: 'TRL-005',
+    inspectorId: 'u4', inspectorName: 'Adèle Lumumba',
+    warehouseId: 'w3', warehouseName: 'Kolwezi Terminal',
+    departmentId: 'd2', departmentName: 'Inspection',
+    status: 'pending', totalRecords: 0,
+    records: [],
+    createdAt: '2026-08-06T09:00:00Z', updatedAt: '2026-08-06T09:00:00Z',
+  },
+  {
+    id: 'i5', truckId: 't6', truckNumber: 'HH-2024-006', trailerNumber: 'TRL-006',
+    inspectorId: 'u4', inspectorName: 'Adèle Lumumba',
+    warehouseId: 'w1', warehouseName: 'Lubumbashi Central',
+    departmentId: 'd2', departmentName: 'Inspection',
+    status: 'completed', totalRecords: 5,
+    startedAt: '2026-08-06T06:00:00Z', completedAt: '2026-08-06T07:00:00Z',
+    records: [],
+    createdAt: '2026-08-06T06:00:00Z', updatedAt: '2026-08-06T07:00:00Z',
+  },
+];

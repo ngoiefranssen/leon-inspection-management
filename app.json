@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "HH WMS",
+    "slug": "hh-wms",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/images/icon.png",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hhwms.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/images/adaptive-icon.png",
+        "backgroundColor": "#1A237E"
+      },
+      "package": "com.hhwms.app"
+    },
+    "web": {
+      "favicon": "./src/assets/images/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow HH WMS to access your camera for truck inspections."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow HH WMS to access your photos."
+        }
+      ],
+      "expo-asset",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1A237E",
+          "image": "./src/assets/images/splash.png"
+        }
+      ],
+      "expo-status-bar"
+    ],
+    "scheme": "hhwms",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

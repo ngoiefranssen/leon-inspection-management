@@ -1,0 +1,34 @@
+import type { Notification, Report, AuditLog, Task } from '@/types';
+
+export const mockNotifications: Notification[] = [
+  { id: 'n1', type: 'truck_arrived', title: 'New Truck Arrived', body: 'Truck HH-2024-009 has arrived at Lubumbashi Central.', isRead: false, userId: 'u1', relatedEntityId: 't1', relatedEntityType: 'truck', createdAt: '2026-08-06T09:30:00Z' },
+  { id: 'n2', type: 'inspection_required', title: 'Inspection Required', body: 'Truck HH-2024-005 at Kolwezi Terminal requires inspection.', isRead: false, userId: 'u1', relatedEntityId: 'i4', relatedEntityType: 'inspection', createdAt: '2026-08-06T09:00:00Z' },
+  { id: 'n3', type: 'inspection_completed', title: 'Inspection Completed', body: 'Inspection for HH-2024-006 completed with 5 records.', isRead: true, userId: 'u1', relatedEntityId: 'i5', relatedEntityType: 'inspection', readAt: '2026-08-06T07:30:00Z', createdAt: '2026-08-06T07:00:00Z' },
+  { id: 'n4', type: 'weighbridge_required', title: 'Weighbridge Pending', body: 'HH-2024-006 is pending weighbridge entry at Lubumbashi.', isRead: false, userId: 'u1', relatedEntityId: 'wb5', relatedEntityType: 'weighbridge', createdAt: '2026-08-06T08:10:00Z' },
+  { id: 'n5', type: 'task_assigned', title: 'New Task Assigned', body: 'You have been assigned a new task: "Verify Kolwezi records".', isRead: false, userId: 'u1', relatedEntityId: 'tk1', relatedEntityType: 'task', createdAt: '2026-08-05T16:00:00Z' },
+  { id: 'n6', type: 'system', title: 'System Update', body: 'HH WMS has been updated to version 2.4.0.', isRead: true, userId: 'u1', readAt: '2026-08-04T10:00:00Z', createdAt: '2026-08-04T09:00:00Z' },
+  { id: 'n7', type: 'alert', title: 'Registration Expiry', body: 'Truck HH-2024-008 registration expires in 7 days.', isRead: false, userId: 'u1', relatedEntityId: 't8', relatedEntityType: 'truck', createdAt: '2026-08-03T08:00:00Z' },
+  { id: 'n8', type: 'weighbridge_completed', title: 'Weighbridge Done', body: 'Net weight certified: 28,300 kg for HH-2024-001.', isRead: true, userId: 'u1', relatedEntityId: 'wb1', relatedEntityType: 'weighbridge', readAt: '2026-08-05T15:00:00Z', createdAt: '2026-08-05T14:05:00Z' },
+];
+
+export const mockReports: Report[] = [
+  { id: 'rp1', title: 'Daily Operations Summary — Aug 5, 2026', type: 'daily_summary', description: 'Daily summary of all truck operations', generatedBy: 'Jean Mutombo', generatedById: 'u1', warehouseId: 'w1', warehouseName: 'Lubumbashi Central', dateFrom: '2026-08-05T00:00:00Z', dateTo: '2026-08-05T23:59:59Z', status: 'ready', summary: { totalTrucks: 6, totalInspections: 2, totalWeighbridgeEntries: 3, totalWeight: 91800, averageWeight: 30600, pendingOperations: 2, completedOperations: 8, chartData: [{ label: 'Completed', value: 8, color: '#2E7D32' }, { label: 'Pending', value: 2, color: '#E65100' }] }, createdAt: '2026-08-05T23:59:00Z' },
+  { id: 'rp2', title: 'Weekly Truck Activity — Week 31', type: 'truck_activity', generatedBy: 'Jean Mutombo', generatedById: 'u1', dateFrom: '2026-07-28T00:00:00Z', dateTo: '2026-08-03T23:59:59Z', status: 'ready', summary: { totalTrucks: 8, totalInspections: 5, totalWeighbridgeEntries: 5, totalWeight: 142000, averageWeight: 28400, pendingOperations: 3, completedOperations: 22, chartData: [] }, createdAt: '2026-08-04T06:00:00Z' },
+  { id: 'rp3', title: 'Inspection Summary — August 2026', type: 'inspection_summary', generatedBy: 'Adèle Lumumba', generatedById: 'u4', warehouseId: 'w1', warehouseName: 'Lubumbashi Central', dateFrom: '2026-08-01T00:00:00Z', dateTo: '2026-08-06T23:59:59Z', status: 'ready', summary: { totalTrucks: 5, totalInspections: 5, totalWeighbridgeEntries: 0, totalWeight: 0, averageWeight: 0, pendingOperations: 1, completedOperations: 3, chartData: [] }, createdAt: '2026-08-06T09:00:00Z' },
+  { id: 'rp4', title: 'Weighbridge Certification Report', type: 'weighbridge_summary', generatedBy: 'Robert Kasongo', generatedById: 'u5', dateFrom: '2026-08-01T00:00:00Z', dateTo: '2026-08-06T23:59:59Z', status: 'pending', summary: undefined, createdAt: '2026-08-06T09:15:00Z' },
+];
+
+export const mockTasks: Task[] = [
+  { id: 'tk1', title: 'Verify Kolwezi Records', description: 'Cross-check all weighbridge records from Kolwezi for the week of Aug 3', assignedToId: 'u1', assignedToName: 'Jean Mutombo', assignedById: 'u9', assignedByName: 'Emmanuel Diallo', priority: 'high', status: 'pending', dueDate: '2026-08-08T17:00:00Z', warehouseId: 'w3', warehouseName: 'Kolwezi Terminal', createdAt: '2026-08-05T16:00:00Z', updatedAt: '2026-08-05T16:00:00Z' },
+  { id: 'tk2', title: 'Complete HH-2024-002 Inspection', description: 'Finish the pending inspection for truck HH-2024-002', assignedToId: 'u4', assignedToName: 'Adèle Lumumba', assignedById: 'u1', assignedByName: 'Jean Mutombo', priority: 'urgent', status: 'in_progress', dueDate: '2026-08-06T12:00:00Z', truckId: 't2', truckNumber: 'HH-2024-002', warehouseId: 'w1', warehouseName: 'Lubumbashi Central', createdAt: '2026-08-06T08:30:00Z', updatedAt: '2026-08-06T08:30:00Z' },
+  { id: 'tk3', title: 'Register 3 New Trucks', description: 'Register incoming Zambia consignment trucks in the system', assignedToId: 'u3', assignedToName: 'Pierre Tshilombo', assignedById: 'u1', assignedByName: 'Jean Mutombo', priority: 'medium', status: 'pending', dueDate: '2026-08-07T17:00:00Z', warehouseId: 'w5', warehouseName: 'Lusaka Depot', createdAt: '2026-08-06T07:00:00Z', updatedAt: '2026-08-06T07:00:00Z' },
+  { id: 'tk4', title: 'Monthly Audit Report', description: 'Generate and review the July 2026 audit report', assignedToId: 'u1', assignedToName: 'Jean Mutombo', assignedById: 'u9', assignedByName: 'Emmanuel Diallo', priority: 'low', status: 'completed', dueDate: '2026-08-05T17:00:00Z', completedAt: '2026-08-05T14:00:00Z', createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-05T14:00:00Z' },
+];
+
+export const mockAuditLogs: AuditLog[] = [
+  { id: 'al1', userId: 'u1', userName: 'Jean Mutombo', action: 'CREATE', entityType: 'Truck', entityId: 't1', entityName: 'HH-2024-001', newValues: { status: 'active' }, createdAt: '2024-02-01T08:00:00Z' },
+  { id: 'al2', userId: 'u4', userName: 'Adèle Lumumba', action: 'CREATE', entityType: 'Inspection', entityId: 'i1', entityName: 'Inspection #i1', createdAt: '2026-08-05T09:00:00Z' },
+  { id: 'al3', userId: 'u5', userName: 'Robert Kasongo', action: 'CREATE', entityType: 'WeighbridgeEntry', entityId: 'wb1', entityName: 'WB-2026-0801', newValues: { grossWeight: 42500, netWeight: 28300 }, createdAt: '2026-08-05T14:00:00Z' },
+  { id: 'al4', userId: 'u1', userName: 'Jean Mutombo', action: 'UPDATE', entityType: 'Truck', entityId: 't1', entityName: 'HH-2024-001', oldValues: { status: 'in_transit' }, newValues: { status: 'active' }, createdAt: '2026-08-05T16:00:00Z' },
+  { id: 'al5', userId: 'u9', userName: 'Emmanuel Diallo', action: 'CREATE', entityType: 'User', entityId: 'u10', entityName: 'Claire Ilunga', createdAt: '2024-06-01T00:00:00Z' },
+];

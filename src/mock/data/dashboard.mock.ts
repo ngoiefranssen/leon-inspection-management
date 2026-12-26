@@ -1,0 +1,62 @@
+import type { DashboardData } from '@/types';
+
+export const mockDashboardData: DashboardData = {
+  stats: {
+    todayTrucks: 6,
+    pendingOperations: 4,
+    completedOperations: 12,
+    pendingInspections: 2,
+    pendingWeighbridge: 1,
+    totalActiveUsers: 8,
+    totalWarehouses: 5,
+    totalWeightToday: 56800,
+    trucksTrend: 12.5,
+    operationsTrend: -3.2,
+  },
+  recentActivity: [
+    { id: 'a1', type: 'truck', icon: 'truck', title: 'HH-2024-006 inspection done', subtitle: 'Lubumbashi Central · 5 records', timestamp: '2026-08-06T07:00:00Z', color: '#2E7D32' },
+    { id: 'a2', type: 'inspection', icon: 'clipboard-check', title: 'HH-2024-002 inspection started', subtitle: 'Adèle Lumumba · 3 records so far', timestamp: '2026-08-06T08:05:00Z', color: '#E65100' },
+    { id: 'a3', type: 'weighbridge', icon: 'scale', title: 'WB-2026-0805 pending', subtitle: 'HH-2024-006 · Lubumbashi Central', timestamp: '2026-08-06T08:00:00Z', color: '#1A237E' },
+    { id: 'a4', type: 'weighbridge', icon: 'scale', title: 'WB-2026-0801 completed', subtitle: 'Net: 28,300 kg · Robert Kasongo', timestamp: '2026-08-05T14:00:00Z', color: '#2E7D32' },
+    { id: 'a5', type: 'truck', icon: 'truck', title: 'HH-2024-003 in transit', subtitle: 'Likasi North → Kolwezi', timestamp: '2026-08-04T15:30:00Z', color: '#0277BD' },
+    { id: 'a6', type: 'user', icon: 'account', title: 'Sophie Nkulu logged in', subtitle: 'Likasi North', timestamp: '2026-08-06T09:00:00Z', color: '#6A1B9A' },
+  ],
+  quickActions: [
+    { id: 'qa1', label: 'Register Truck', icon: 'truck-plus', route: '/(app)/trucks/create', color: '#FFFFFF', bgColor: '#1A237E' },
+    { id: 'qa2', label: 'New Inspection', icon: 'clipboard-plus', route: '/(app)/inspection/create', color: '#FFFFFF', bgColor: '#2E7D32' },
+    { id: 'qa3', label: 'Weighbridge', icon: 'scale', route: '/(app)/weighbridge/create', color: '#FFFFFF', bgColor: '#E65100' },
+    { id: 'qa4', label: 'Reports', icon: 'chart-bar', route: '/(app)/reports', color: '#FFFFFF', bgColor: '#0277BD' },
+    { id: 'qa5', label: 'Tasks', icon: 'clipboard-list', route: '/(admin)/tasks', color: '#FFFFFF', bgColor: '#6A1B9A' },
+    { id: 'qa6', label: 'Users', icon: 'account-group', route: '/(admin)/users', color: '#FFFFFF', bgColor: '#00695C' },
+  ],
+  weeklyTrucksChart: [
+    { label: 'Mon', value: 4 },
+    { label: 'Tue', value: 6 },
+    { label: 'Wed', value: 5 },
+    { label: 'Thu', value: 8 },
+    { label: 'Fri', value: 6 },
+    { label: 'Sat', value: 3 },
+    { label: 'Sun', value: 2 },
+  ],
+  weeklyWeightChart: [
+    { label: 'Mon', value: 28300 },
+    { label: 'Tue', value: 37500 },
+    { label: 'Wed', value: 26000 },
+    { label: 'Thu', value: 44200 },
+    { label: 'Fri', value: 56800 },
+    { label: 'Sat', value: 18000 },
+    { label: 'Sun', value: 9500 },
+  ],
+  operationsByWarehouse: [
+    { label: 'Lubumbashi', value: 45, color: '#1A237E' },
+    { label: 'Likasi', value: 25, color: '#3949AB' },
+    { label: 'Kolwezi', value: 18, color: '#5C6BC0' },
+    { label: 'Kinshasa', value: 12, color: '#E65100' },
+  ],
+  inspectionStatusChart: [
+    { label: 'Completed', value: 68, color: '#2E7D32' },
+    { label: 'In Progress', value: 15, color: '#E65100' },
+    { label: 'Pending', value: 12, color: '#F9A825' },
+    { label: 'Failed', value: 5, color: '#C62828' },
+  ],
+};
